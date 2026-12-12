@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "EclipseMenu-refs-heads-main.zip"
+      - "patches/**"
       - ".github/workflows/android64.yml"
 
 permissions:
@@ -26,6 +27,12 @@ jobs:
           unzip -q EclipseMenu-refs-heads-main.zip -d source
           test -f source/eclipsemenu/CMakeLists.txt
           test -f source/eclipsemenu/mod.json
+
+      - name: Apply project source patches
+        shell: bash
+        run: |
+          mkdir -p source/eclipsemenu/src/hacks/Level
+          cp patches/AutoMusicSync.cpp source/eclipsemenu/src/hacks/Level/AutoMusicSync.cpp
 
       - name: Build Geode mod for Android 64-bit
         id: build
